@@ -6,25 +6,35 @@ At each milestone, copy the observed results under **Checkpoint**, then answer t
 
 ### Checkpoint 1 · Evidence
 
-- GitHub repository URL:
-- Expected model version:
-- Three class labels:
-- First pushed commit SHA:
+- GitHub repository URL: https://github.com/IyadHS/ai53-leaf-phase2
+- Expected model version: `phase1-reference-v1`
+- Three class labels: `angular_leaf_spot`, `bean_rust`, `healthy`
+- First pushed commit SHA: `350a5a8ed01057f2a192643e59d3a7d16e2e0588`
 
 ### Question 1 · Explanation
 
-Answer:
+Answer: The model version identifies the specific trained ONNX model used by the application. It allows us to verify that the expected model is loaded during deployment and inference. The Git commit SHA identifies an exact snapshot of the project files. It allows us to trace the source code, configuration and model artifact associated with aa particular version of the project.
 
 ## Milestone 2 · Serve predictions with FastAPI
 
 ### Checkpoint 2 · Evidence
 
 - Final API test count after TODO 1:
-- Browser prediction JSON for `data/current/leaf-01.jpg` (`UNAVAILABLE` and the error shown if the page gives no prediction):
+- Browser prediction JSON for `data/current/leaf-01.jpg` :
+```json
+{
+  "label": "angular_leaf_spot",
+  "confidence": 0.5016346573829651,
+  "model_version": "phase1-reference-v1"
+}
+```
+
 
 ### Question 2 · Explanation
 
-Answer:
+The `/health` endpoint checks whether the API service is running.
+The `/ready` endpoint additionally checks whether the trained model has been successfully loaded and is available for inference.
+The model version is included in the prediction response to identify which trained model produced the prediction. This improves traceability and allows us to verify that the expected model is being used after deployment.
 
 ## Milestone 3 · Run tests and build in GitHub Actions
 
